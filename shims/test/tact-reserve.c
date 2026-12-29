@@ -1,5 +1,5 @@
-// Build on macOS with clang -O1 -fsanitize=undefined test-tact-reserve.c -o /tmp/test-tact-reserve.
-// Example: /tmp/test-tact-reserve 4832 2784. Supply available MiB and the expected cap.
+// Build on macOS with clang -O1 -fsanitize=undefined tact-reserve.c -o /tmp/tact-reserve.
+// Example: /tmp/tact-reserve 4832 2784. Supply available MiB and the expected cap.
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -59,7 +59,7 @@ static int sparse_preallocation(int fd, int command, fstore_t *extent) {
 #define statfs(...) test_statfs(__VA_ARGS__)
 #define fstatfs(...) test_fstatfs(__VA_ARGS__)
 #define mkostemp(...) observe_backing_file(__VA_ARGS__)
-#include "spfileheap.c"
+#include "../system/spfileheap.c"
 #undef statfs
 #undef fstatfs
 #undef mkostemp

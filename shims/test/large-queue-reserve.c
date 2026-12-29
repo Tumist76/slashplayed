@@ -50,7 +50,7 @@ static int test_fcntl(int fd, int command, fstore_t *extent) {
 #define fcntl(...) test_fcntl(__VA_ARGS__)
 #define statfs(...) test_statfs(__VA_ARGS__)
 #define fstatfs(...) test_fstatfs(__VA_ARGS__)
-#include "spfileheap.c"
+#include "../system/spfileheap.c"
 #undef fstatfs
 #undef statfs
 #undef fcntl

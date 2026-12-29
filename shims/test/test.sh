@@ -7,8 +7,8 @@ trap 'rm -rf "$out"' EXIT
 
 for test in fileheap archive-reserve large-queue-reserve tact-reserve; do
   # The quota fixtures include the allocator with a simulated free-space reading.
-  sources=("system/test-$test.c")
-  if [[ $test == fileheap ]]; then sources+=(system/spfileheap.c); fi
+  sources=("$test.c")
+  if [[ $test == fileheap ]]; then sources+=(../system/spfileheap.c); fi
   xcrun clang -O1 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all \
     "${sources[@]}" -o "$out/$test"
 done
@@ -25,7 +25,7 @@ done
 "$out/tact-reserve" 4095 0
 
 for test in ownership mip-copy; do
-  xcrun clang -fobjc-arc -O1 -framework Foundation -framework Metal "metal/test-$test.m" -o "$out/$test"
+  xcrun clang -fobjc-arc -O1 -framework Foundation -framework Metal "$test.m" -o "$out/$test"
 done
 "$out/ownership"
 # Hosted macOS runners may have no Metal device.

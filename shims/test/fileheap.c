@@ -1,5 +1,5 @@
-// Build with clang -O2 -Wall -Wextra -Werror test-fileheap.c spfileheap.c -o <temp-dir>/test-fileheap.
-#include "spfileheap.h"
+// Build with clang -O2 -Wall -Wextra -Werror fileheap.c ../system/spfileheap.c -o <temp-dir>/fileheap.
+#include "../system/spfileheap.h"
 
 #include <assert.h>
 #include <errno.h>

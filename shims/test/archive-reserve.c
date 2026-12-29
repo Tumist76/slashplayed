@@ -1,5 +1,5 @@
 // Build on macOS with -O1 -fsanitize=undefined. Use sparse files to exercise the real mappings.
-#include "spfileheap.h"
+#include "../system/spfileheap.h"
 
 #include <assert.h>
 #include <errno.h>
@@ -57,7 +57,7 @@ static int sp_test_mkostemp(char *path, int flags) {
 #define statfs(...) sp_test_statfs(__VA_ARGS__)
 #define fstatfs(...) sp_test_fstatfs(__VA_ARGS__)
 #define fcntl(...) sp_test_fcntl(__VA_ARGS__)
-#include "spfileheap.c"
+#include "../system/spfileheap.c"
 #undef fcntl
 #undef fstatfs
 #undef statfs
