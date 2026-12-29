@@ -6,6 +6,13 @@ All notable changes to Slashplayed are documented here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+
+- The Metal shim releases textures and shader libraries when the game lets go of them, reducing
+  memory use during play.
+- On devices that unpack compressed textures, a failed upload buffer allocation no longer
+  crashes the game.
+
 ## [1.15.1] - 2026-12-26
 
 ### Fixed
